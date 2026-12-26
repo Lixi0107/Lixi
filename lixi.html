@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>汽车工程系 · 纪检部周表</title>
+
+<!-- SheetJS（Excel 导入） -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"
+  onerror="this.onerror=null;var s=document.createElement('script');s.src='https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js';document.head.appendChild(s);"></script>
+
+<!-- CloudBase SDK 多地址回退加载 -->
+<script>
+(function(){
+  var urls = [
+    'https://imgcache.qq.com/qcloud/cloudbase-js-sdk/2.17.5/cloudbase.full.js',
+    'https://static.cloudbase.net/cloudbase-js-sdk/2.17.5/cloudbase.full.js',
+    'https://imgcache.qq.com/qcloud/cloudbase-js-sdk/2.10.0/cloudbase.full.js',
+    'https://static.cloudbase.net/cloudbase-js-sdk/2.10.0/cloudbase.full.js',
+    'https://imgcache.qq.com/qcloud/cloudbase-js-sdk/1.7.2/cloudbase.full.js',
+    'https://static.cloudbase.net/cloudbase-js-sdk/1.7.2/cloudbase.full.js',
+    'https://cdn.jsdelivr.net/npm/@cloudbase/js-sdk@2.17.5/cloudbase.full.js',
+    'https://unpkg.com/@cloudbase/js-sdk@2.17.5/cloudbase.full.js'
+  ];
+  var idx = 0;
+  function loadNext(){
+    if (typeof window.cloudbase !== 'undefined') return;
+    if (idx >= urls.length) return;
+    var s = document.createElement('script');
+    s.src = urls[idx++];
+    s.async = true;
+    s.onload = function(){
+      if (typeof window.cloudbase === 'undefined'){
+        s.remove();
+        loadNext();
+      }
+    };
+    s.onerror = function(){
+      s.remove();
+      loadNext();
+    };
+    document.head.appendChild(s);
+  }
+  loadNext();
+  window.__reloadCloudBaseSdk = loadNext;
+})();
+</script>
+
+<style>
+:root{
+  --primary:#2563eb;--bg:#f1f5f9;--card:#fff;
+  --text:#0f172a;--muted:#64748b;--border:#e2e8f0;
+  --shadow:0 2px 10px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  max-width:480px;margin:0 auto;position:relative;
+  padding-bottom:calc(66px + env(safe-area-inset-bottom));
+}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(135deg,#1e40af,#2563eb 60%,#3b82f6);
+  color:#fff;padding:14px 16px;
+  padding-top:calc(14px + env(safe-area-inset-top));
+  box-shadow:0 4px 16px rgba(37,99,235,.25);
+}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{
+  width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-size:18px;font-weight:700;border:1px solid rgba(255,255,255,.25);
+}
+.brand-title{font-size:16px;font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.brand-sub{font-size:11px;opacity:.82;margin-top:1px;white-space:nowrap}
+.week-picker{position:relative;display:inline-flex;align-items:center;flex-shrink:0}
+.week-select{
+  -webkit-appearance:none;appearance:none;
+  background:rgba(255,255,255,.18);color:#fff;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:5px 24px 5px 12px;
+  font-size:12px;font-weight:600;outline:none;cursor:pointer;
+  font-family:inherit;max-width:140px;
+}
+.week-select option{color:#0f172a;background:#fff;font-weight:500}
+.week-arrow{position:absolute;right:10px;font-size:10px;pointer-events:none;opacity:.9}
+.page{padding:12px}
+.tabbar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:0;
+  width:100%;max-width:480px;z-index:50;display:flex;
+  background:rgba(255,255,255,.97);
+  border-top:1px solid var(--border);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tab{
+  flex:1;border:none;background:none;padding:8px 0 10px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:var(--muted);font-size:11px;font-weight:500;cursor:pointer;
+  font-family:inherit;
+}
+.tab svg{width:22px;height:22px;stroke-width:1.8}
+.tab.active{color:var(--primary)}
+.tab.active svg{stroke-width:2.2}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat-card{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.stat-num{font-size:22px;font-weight:700;color:var(--primary)}
+.stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+.section-title{font-size:13px;font-weight:700;color:var(--muted);margin:18px 0 8px;padding-left:2px;letter-spacing:.5px}
+.cls-card{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px;cursor:pointer;transition:transform .15s}
+.cls-card:active{transform:scale(.985)}
+.cls-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cls-name{font-size:15px;font-weight:700}
+.rank-chip{font-size:11px;font-weight:600;color:var(--primary);background:#eff6ff;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.cls-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#60a5fa,#2563eb);transition:width .4s}
+.search-wrap{position:relative;margin-bottom:12px}
+.search{width:100%;border:1px solid var(--border);background:var(--card);border-radius:12px;padding:11px 14px 11px 38px;font-size:14px;outline:none;color:var(--text);font-family:inherit}
+.search:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:13px}
+.back-btn{border:none;background:none;color:var(--primary);font-size:14px;font-weight:600;padding:6px 0 10px;cursor:pointer;font-family:inherit}
+.detail-hero{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(37,99,235,.25)}
+.detail-name{font-size:17px;font-weight:700}
+.detail-teacher{font-size:12px;opacity:.85;margin-top:2px}
+.detail-note{font-size:11px;opacity:.75;margin-top:10px}
+.dept-block{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow)}
+.dept-title{font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;padding-left:6px;border-left:3px solid var(--primary)}
+.item-details{border-bottom:1px solid #f1f5f9}
+.item-details:last-child{border-bottom:none}
+.item-row{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 4px;cursor:pointer}
+.item-row::-webkit-details-marker{display:none}
+.item-info{flex:1;min-width:0}
+.item-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.item-score{font-size:13px;font-weight:700;white-space:nowrap;color:var(--text)}
+.item-score .score-max{font-size:11px;color:var(--muted);font-weight:400}
+.item-rank{font-size:11px;font-weight:700;color:var(--muted);background:#f1f5f9;border-radius:6px;padding:2px 6px;min-width:34px;text-align:center}
+.item-rank.rank-top{color:#fff;background:linear-gradient(135deg,#f59e0b,#f97316)}
+.day-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:6px 4px 12px}
+.day-cell{background:#f8fafc;border-radius:8px;padding:6px 3px;text-align:center;border:1px solid #eef2f7}
+.day-label{font-size:10px;color:var(--muted);margin-bottom:3px}
+.day-readonly{width:100%;border:1px solid #eef2f7;border-radius:7px;background:#f8fafc;padding:5px 1px;text-align:center;font-size:12px;font-weight:600;color:var(--text);line-height:1.4}
+.day-readonly.low{color:#dc2626;background:#fef2f2;border-color:#fecaca}
+.item-hint{font-size:11px;color:var(--muted);padding:0 6px 8px}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.mini-item{background:#f8fafc;border:1px solid #eef2f7;border-radius:8px;padding:6px 4px;text-align:center}
+.mini-label{display:block;font-size:10px;color:var(--muted)}
+.mini-val{display:block;font-size:13px;font-weight:700;margin-top:1px}
+.week-select-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.week-label{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.week-wrap{background:var(--card);border-radius:14px;padding:8px 6px;box-shadow:var(--shadow);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.week-table{width:100%;border-collapse:collapse;font-size:11px;min-width:400px}
+.week-table th{font-size:10px;color:var(--muted);font-weight:600;padding:7px 1px;text-align:center;border-bottom:1px solid var(--border);background:#f8fafc}
+.week-table td{padding:4px 1px;text-align:center;border-bottom:1px solid #f1f5f9}
+.week-table tr:last-child td{border-bottom:none}
+.wk-proj{text-align:left!important;padding-left:8px!important;font-weight:700;white-space:nowrap;font-size:12px;color:var(--text)}
+.wk-input{width:100%;max-width:40px;border:1px solid #e2e8f0;border-radius:6px;background:#f8fafc;padding:4px 0;text-align:center;font-size:11px;font-weight:600;color:var(--text);outline:none;font-family:inherit}
+.wk-input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+.wk-input::placeholder{color:#94a3b8;font-weight:400}
+.wk-avg{font-weight:700;color:var(--primary);font-size:11px}
+.wk-rank{font-size:11px;color:var(--muted);font-weight:700}
+.wk-rank.top{color:#f59e0b}
+.week-legend{font-size:11px;color:var(--muted);margin-top:10px;text-align:center}
+.week-head{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:10px}
+.week-head-name{font-size:15px;font-weight:700}
+.week-head-teacher{font-size:12px;color:var(--muted);margin-top:2px}
+.notes-block{background:var(--card);border-radius:14px;padding:12px;margin-top:12px;box-shadow:var(--shadow)}
+.notes-title{font-size:12px;font-weight:700;color:var(--primary);margin-bottom:8px;padding-left:6px;border-left:3px solid var(--primary)}
+.notes-empty{font-size:12px;color:var(--muted);text-align:center;padding:14px 0}
+.note-item{border-bottom:1px solid #f1f5f9;padding:8px 0}
+.note-item:last-child{border-bottom:none}
+.note-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.note-proj{font-size:12px;font-weight:700;color:var(--text)}
+.note-day{font-size:11px;color:var(--muted);background:#f1f5f9;border-radius:6px;padding:1px 6px}
+.note-deduct{font-size:11px;font-weight:700;color:#dc2626;background:#fef2f2;border-radius:6px;padding:1px 6px;margin-left:auto}
+.note-input{width:100%;border:1px solid #dbe3ee;border-radius:8px;background:#f8fafc;padding:8px 10px;font-size:12px;color:var(--text);outline:none;font-family:inherit}
+.note-input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+.item-notes{padding:0 6px 10px}
+.item-notes:empty{padding:0}
+.item-notes .note-item{padding:6px 0}
+.item-notes .note-head{margin-bottom:5px}
+.note-readonly{width:100%;border:1px solid #eef2f7;border-radius:8px;background:#f8fafc;padding:7px 10px;font-size:12px;color:var(--text);min-height:30px;line-height:1.4}
+.note-readonly.empty-note{color:#94a3b8;font-style:italic}
+.del-btn{display:block;width:100%;margin-top:14px;border:1px dashed #fca5a5;background:none;color:#dc2626;border-radius:12px;padding:10px 0;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.del-btn:active{background:#fef2f2}
+.week-tip{font-size:11px;color:var(--muted);margin-top:6px;text-align:center}
+.btn-primary{width:100%;border:none;border-radius:12px;padding:12px 14px;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.btn-primary:active{transform:scale(.99)}
+.import-bar{margin-bottom:14px}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.45);backdrop-filter:blur(2px)}
+.modal.hidden{display:none}
+.modal-card{width:100%;max-width:480px;background:var(--card);border-radius:18px 18px 0 0;max-height:90vh;display:flex;flex-direction:column;animation:slideUp .2s ease-out}
+@keyframes slideUp{from{transform:translateY(20px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border)}
+.modal-title{font-size:16px;font-weight:700}
+.modal-close{border:none;background:none;font-size:22px;color:var(--muted);cursor:pointer;padding:0 4px;line-height:1}
+.modal-body{padding:14px 16px;overflow-y:auto;flex:1}
+.modal-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.modal-footer button{flex:1;border-radius:10px;padding:11px 0;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;border:none}
+.btn-cancel{background:#f1f5f9;color:var(--text)}
+.btn-confirm{background:var(--primary);color:#fff}
+.btn-confirm:disabled{opacity:.45;cursor:not-allowed}
+.import-row{margin-bottom:12px}
+.import-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.import-select{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;background:#f8fafc;font-family:inherit;color:var(--text);outline:none}
+.file-box{display:block;border:1.5px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;background:#f8fafc;cursor:pointer}
+.file-box input{display:none}
+.file-tip{font-size:12px;color:var(--muted);margin-top:4px}
+.preview-summary{font-size:12px;color:var(--muted);margin:12px 0 8px}
+.preview-card{background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;padding:10px;margin-bottom:8px}
+.preview-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.preview-name{font-size:13px;font-weight:700}
+.tag-new{font-size:10px;font-weight:700;color:#fff;background:#10b981;padding:1px 6px;border-radius:999px}
+.tag-old{font-size:10px;font-weight:600;color:var(--muted);background:#e2e8f0;padding:1px 6px;border-radius:999px}
+.preview-sheet{margin-left:auto;font-size:10px;color:var(--muted)}
+.preview-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.preview-items{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+.pv-item{background:#fff;border:1px solid #eef2f7;border-radius:6px;padding:4px 2px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pv-proj{font-size:10px;color:var(--muted)}
+.pv-val{font-size:12px;font-weight:700}
+.pv-val.low{color:#dc2626}
+.pv-deduct{font-size:9px;color:#dc2626}
+.pv-warn{font-size:10px;color:#b45309;background:#fffbeb;border-radius:6px;padding:4px 6px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:rgba(15,23,42,.9);color:#fff;padding:10px 16px;border-radius:999px;font-size:12px;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1}
+
+/* 云端同步状态条 */
+.sync-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:12px;
+  box-shadow:var(--shadow);font-size:11px;
+}
+.sync-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sync-dot.ok{background:#10b981}
+.sync-dot.off{background:#94a3b8}
+.sync-dot.err{background:#ef4444}
+.sync-text{color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sync-btn{
+  border:1px solid var(--border);background:#f8fafc;color:var(--primary);
+  border-radius:8px;padding:4px 10px;font-size:11px;font-weight:600;
+  cursor:pointer;font-family:inherit;flex-shrink:0;
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo">纪</div>
+      <div>
+        <div class="brand-title">汽车工程系 · 纪检部</div>
+        <div class="brand-sub">云端同步 · 多设备共享</div>
+      </div>
+    </div>
+    <div class="week-picker">
+      <select id="weekSelect" class="week-select"></select>
+      <span class="week-arrow">▾</span>
+    </div>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<nav class="tabbar">
+  <button class="tab active" data-tab="overview">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 7h8V3h-8z"/></svg>
+    <span>总览</span>
+  </button>
+  <button class="tab" data-tab="classes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+    <span>班级</span>
+  </button>
+  <button class="tab" data-tab="week">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v3M16 4v3"/></svg>
+    <span>周表</span>
+  </button>
+</nav>
+
+<div id="importModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">导入 Excel 表格</div>
+      <button class="modal-close" id="importCloseBtn">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="import-row">
+        <label class="import-label">导入到周次</label>
+        <select id="importWeekSelect" class="import-select"></select>
+      </div>
+      <div class="import-row">
+        <label class="import-label">选择 Excel 文件</label>
+        <label class="file-box" for="importFileInput">
+          <div style="font-size:22px">📄</div>
+          <div style="font-size:13px;font-weight:600;margin-top:4px">点击选择 .xlsx / .xls 文件</div>
+          <div class="file-tip">支持一表一班级，自动识别纪检部 6 项</div>
+          <input id="importFileInput" type="file" accept=".xlsx,.xls">
+        </label>
+      </div>
+      <div id="importFileName" class="file-tip" style="margin-top:-4px"></div>
+      <div id="importPreview"><div class="empty">请选择 Excel 文件后查看预览</div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="importCancelBtn">取消</button>
+      <button class="btn-confirm" id="importConfirmBtn" disabled>确认导入</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== CloudBase 配置 ===== */
+const CLOUDBASE_ENV_ID = 'open-koala';
+const CLOUDBASE_REGION = 'ap-shanghai';
+const COLLECTION_NAME = 'week_reports';
+
+/* ===== 基础数据 ===== */
+const ITEMS = [
+  {key:'手机管理', max:5},
+  {key:'午/晚自修', max:10},
+  {key:'门窗', max:5},
+  {key:'迟到', max:5},
+  {key:'早读', max:10},
+  {key:'仪容仪表', max:10},
+];
+const SHORT = {'手机管理':'手机','午/晚自修':'晚修','门窗':'门窗','迟到':'迟到','早读':'早读','仪容仪表':'仪容'};
+const MAX = {}; ITEMS.forEach(i => MAX[i.key] = i.max);
+const FULL = ITEMS.reduce((s,i)=>s+i.max,0);
+
+const RAW = [
+['24107','24电气（1）（大专）','吴华娟'],
+['24108','24电气（2）（大专）','丁庆洪'],
+['24109','24汽修（大专）','夏艳丽'],
+['24110','24新能源（1）（大专）','印桦'],
+['24111','24新能源（2）（大专）','吴曦'],
+['24132','24汽修（3+3）','赵羽'],
+['25107','25电气（1）（大专）','黄建'],
+['25108','25电气（2）（大专）','赵羽'],
+['25109','25汽修（大专）','彭铖'],
+['25110','25新能源（1）（大专）','夏载军'],
+['25111','25新能源（2）（大专）','刘娟'],
+['25112','25汽智（大专）','薛向阳'],
+['25132','25汽修（3+3）','赖龙辉'],
+['26108','26电气（大专）','缪江珍'],
+['26109','26汽修（大专）','林丽'],
+['26110','26新能源（大专）','李强'],
+['26111','26汽智（大专）','梅良华'],
+['26112','26无人机（大专）','朱佳佳'],
+['26142','26汽修（3+3）','薛志荣'],
+];
+
+let CLASSES = RAW.map(([id,name,teacher]) => ({id,name,teacher}));
+
+function fullDayArr(it){ return [it.max,it.max,it.max,it.max,it.max,it.max]; }
+function fullClassData(){
+  const d = {};
+  for (const it of ITEMS) d[it.key] = fullDayArr(it);
+  return d;
+}
+function fullWeekData(){
+  const w = {};
+  for (const c of CLASSES) w[c.id] = fullClassData();
+  return w;
+}
+
+/* ===== 班级名标准化（解决全角/半角括号重复） ===== */
+function normClassName(s){
+  return String(s || '')
+    .replace(/\s+/g, '')
+    .replace(/（/g, '(')
+    .replace(/）/g, ')')
+    .replace(/[()]/g, '')
+    .toLowerCase();
+}
+
+/* ===== 本地缓存 ===== */
+const LOCAL_KEY = 'qjb-check-data-v5';
+function initData(){ return { '第1周': fullWeekData() }; }
+
+let store = {
+  weeks: ['第1周'],
+  cur: '第1周',
+  data: initData(),
+  notes: {},
+  classes: null
+};
+
+function saveLocal(){
+  try{
+    store.classes = CLASSES;
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(store));
+  }catch(e){}
+}
+
+function hasDeductionDataForWeek(weekName, clsId){
+  const w = store.data[weekName];
+  if (!w || !w[clsId]) return false;
+  const c = w[clsId];
+  for (const it of ITEMS){
+    const arr = c[it.key] || [];
+    for (const v of arr){
+      const n = toNum(v);
+      if (n !== null && n < it.max) return true;
+    }
+  }
+  return false;
+}
+function isNotesEmpty(notesObj){
+  if (!notesObj || typeof notesObj !== 'object') return true;
+  for (const k in notesObj){
+    const arr = notesObj[k];
+    if (Array.isArray(arr) && arr.some(x => String(x || '').trim())) return false;
+  }
+  return true;
+}
+
+/* 自动合并重复班级，保留扣分数据 */
+function dedupeClasses(){
+  const byNorm = {};
+  const kept = [];
+  const remap = {};
+
+  for (const c of CLASSES){
+    const k = normClassName(c.name);
+    if (!byNorm[k]){
+      byNorm[k] = c;
+      kept.push(c);
+    } else {
+      const main = byNorm[k];
+      remap[c.id] = main.id;
+      if (!main.teacher && c.teacher) main.teacher = c.teacher;
+    }
+  }
+
+  const dupIds = Object.keys(remap);
+  if (!dupIds.length) return;
+
+  for (const w of store.weeks){
+    const wd = store.data[w] || (store.data[w] = {});
+    for (const dupId of dupIds){
+      const mainId = remap[dupId];
+      if (wd[dupId]){
+        const dupHas = hasDeductionDataForWeek(w, dupId);
+        const mainHas = hasDeductionDataForWeek(w, mainId);
+        if (!mainHas && dupHas){
+          wd[mainId] = wd[dupId];
+        }
+        delete wd[dupId];
+      }
+    }
+    if (store.notes && store.notes[w]){
+      for (const dupId of dupIds){
+        const mainId = remap[dupId];
+        const dupNote = store.notes[w][dupId];
+        if (dupNote){
+          if (!store.notes[w][mainId] || isNotesEmpty(store.notes[w][mainId])){
+            store.notes[w][mainId] = dupNote;
+          }
+          delete store.notes[w][dupId];
+        }
+      }
+    }
+  }
+
+  CLASSES = kept;
+  store.classes = CLASSES;
+}
+
+function loadLocal(){
+  try{
+    const s = localStorage.getItem(LOCAL_KEY);
+    if(s){
+      const p = JSON.parse(s);
+      if(p && Array.isArray(p.weeks) && p.weeks.length && p.data && p.cur && p.data[p.cur]){
+        store = p;
+        if (!store.notes) store.notes = {};
+        if (Array.isArray(p.classes) && p.classes.length){
+          CLASSES = p.classes;
+        } else {
+          store.classes = CLASSES;
+        }
+      }
+    }
+  }catch(e){}
+
+  dedupeClasses();
+  saveLocal();
+}
+
+/* ===== CloudBase 初始化 ===== */
+let cbApp = null;
+let cbReady = false;
+let syncStateEl = null;
+let syncStatus = { type: 'off', text: '未连接云端，使用本地数据' };
+
+function setSyncState(type, text){
+  syncStatus = { type, text };
+  if(!syncStateEl) syncStateEl = document.getElementById('syncBar');
+  if(!syncStateEl) return;
+  const dot = syncStateEl.querySelector('.sync-dot');
+  const txt = syncStateEl.querySelector('.sync-text');
+  if(dot) dot.className = 'sync-dot ' + type;
+  if(txt) txt.textContent = text;
+}
+
+function renderSyncBar(){
+  return `<div class="sync-bar" id="syncBar">
+    <span class="sync-dot ${syncStatus.type}"></span>
+    <span class="sync-text">${escapeHtml(syncStatus.text)}</span>
+    <button class="sync-btn" id="syncRetryBtn">重试</button>
+  </div>`;
+}
+
+function waitForCloudBase(timeout){
+  return new Promise(resolve => {
+    if (typeof cloudbase !== 'undefined') return resolve(true);
+    const start = Date.now();
+    const timer = setInterval(() => {
+      if (typeof cloudbase !== 'undefined'){
+        clearInterval(timer);
+        resolve(true);
+      } else if (Date.now() - start > (timeout || 10000)){
+        clearInterval(timer);
+        resolve(false);
+      }
+    }, 150);
+  });
+}
+
+async function initCloudBase(){
+  if (typeof cloudbase === 'undefined'){
+    if (typeof window.__reloadCloudBaseSdk === 'function') window.__reloadCloudBaseSdk();
+    const ok = await waitForCloudBase(8000);
+    if (!ok){
+      setSyncState('err', 'CloudBase SDK 未加载（可点重试）');
+      return;
+    }
+  }
+
+  try{
+    cbApp = cloudbase.init({ env: CLOUDBASE_ENV_ID, region: CLOUDBASE_REGION });
+    const auth = cbApp.auth({ persistence: 'local' });
+
+    let res;
+    if (typeof auth.signInAnonymously === 'function'){
+      res = await auth.signInAnonymously();
+    } else if (typeof auth.anonymousAuthProvider === 'function'){
+      res = await auth.anonymousAuthProvider().signIn();
+    } else {
+      throw new Error('当前 SDK 不支持匿名登录');
+    }
+
+    if(res && res.error){
+      setSyncState('err', '匿名登录失败：' + res.error.message);
+      return;
+    }
+    cbReady = true;
+    setSyncState('ok', '云端已连接');
+  }catch(e){
+    console.error(e);
+    setSyncState('err', '云端初始化失败：' + (e.message || e));
+  }
+}
+
+/* ===== 安全文档 ID ===== */
+function safeDocId(week, clsId){
+  const wm = String(week).match(/\d+/);
+  const w = wm ? ('w' + wm[0]) : ('w_' + String(week).replace(/[^a-zA-Z0-9]/g, ''));
+  const cid = String(clsId).replace(/[^a-zA-Z0-9_-]/g, '_');
+  return w + '__' + cid;
+}
+
+/* ===== 从云端加载当前周 ===== */
+async function loadFromCloud(){
+  if(!cbReady) return false;
+  try{
+    const db = cbApp.database();
+    const res = await db.collection(COLLECTION_NAME)
+      .where({ week: store.cur })
+      .get();
+
+    if(res && res.error){
+      setSyncState('err', '读取失败：' + res.error.message);
+      return false;
+    }
+
+    let docs = [];
+    if (Array.isArray(res.data)) docs = res.data;
+    else if (res.data && Array.isArray(res.data.records)) docs = res.data.records;
+    else if (res.data && Array.isArray(res.data.list)) docs = res.data.list;
+
+    if(!docs.length){
+      setSyncState('ok', '云端暂无本周数据，使用本地/默认全满分');
+      return false;
+    }
+
+    const weekData = {};
+    const weekNotes = {};
+
+    for(const doc of docs){
+      let targetId = doc.clsId;
+      if (!CLASSES.some(c => c.id === targetId)){
+        const norm = normClassName(doc.clsName || '');
+        if (norm){
+          const match = CLASSES.find(c => normClassName(c.name) === norm);
+          if (match) targetId = match.id;
+        }
+      }
+      if (!CLASSES.some(c => c.id === targetId)) continue;
+
+      const scoreObj = fullClassData();
+      if (doc.scores){
+        for (const it of ITEMS){
+          if (Array.isArray(doc.scores[it.key])){
+            scoreObj[it.key] = doc.scores[it.key].slice(0,6);
+          }
+        }
+      }
+
+      if (!weekData[targetId] || targetId === doc.clsId){
+        weekData[targetId] = scoreObj;
+        if (doc.notes) weekNotes[targetId] = doc.notes;
+      }
+    }
+
+    const finalWeek = {};
+    for (const c of CLASSES){
+      finalWeek[c.id] = weekData[c.id] || fullClassData();
+    }
+    store.data[store.cur] = finalWeek;
+
+    if(!store.notes) store.notes = {};
+    store.notes[store.cur] = weekNotes;
+
+    saveLocal();
+    recalcAll();
+    render();
+    setSyncState('ok', '已从云端同步（' + docs.length + ' 条）');
+    return true;
+  }catch(e){
+    console.error(e);
+    setSyncState('err', '读取异常');
+    return false;
+  }
+}
+
+/* ===== 保存单个班级到云端 ===== */
+async function saveToCloud(clsId){
+  if(!cbReady) return;
+  try{
+    const db = cbApp.database();
+    const c = CLASSES.find(x => x.id === clsId);
+    const clsData = {};
+    const notesArr = {};
+    for(const it of ITEMS){
+      clsData[it.key] = getArr(clsId, it.key) || fullDayArr(it);
+      notesArr[it.key] = getNotesArr(clsId, it.key);
+    }
+
+    const docId = safeDocId(store.cur, clsId);
+    const res = await db.collection(COLLECTION_NAME).doc(docId).set({
+      week: store.cur,
+      clsId: clsId,
+      clsName: c ? c.name : '',
+      scores: clsData,
+      notes: notesArr,
+      updatedAt: new Date()
+    });
+
+    if(res && res.error){
+      setSyncState('err', '保存失败：' + res.error.message);
+    }else{
+      setSyncState('ok', '已保存到云端');
+    }
+  }catch(e){
+    console.error(e);
+    setSyncState('err', '保存异常');
+  }
+}
+
+/* ===== 数据访问 ===== */
+function getWeekData(){
+  if (!store.data[store.cur]) store.data[store.cur] = {};
+  return store.data[store.cur];
+}
+function getArr(clsId, key){
+  const w = getWeekData();
+  const c = w[clsId];
+  return (c && c[key]) ? c[key] : null;
+}
+function ensureArr(clsId, key){
+  const w = getWeekData();
+  if (!w[clsId]) w[clsId] = {};
+  if (!w[clsId][key]) w[clsId][key] = [null,null,null,null,null,null];
+  return w[clsId][key];
+}
+function getNotesArr(clsId, key){
+  if (!store.notes) store.notes = {};
+  if (!store.notes[store.cur]) store.notes[store.cur] = {};
+  if (!store.notes[store.cur][clsId]) store.notes[store.cur][clsId] = {};
+  if (!store.notes[store.cur][clsId][key]) store.notes[store.cur][clsId][key] = ['','','','','',''];
+  return store.notes[store.cur][clsId][key];
+}
+function escapeHtml(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+/* ===== 计算 ===== */
+function toNum(v){
+  if (v === null || v === undefined || v === '') return null;
+  if (typeof v === 'number') return v;
+  const s = String(v);
+  if (s.indexOf('室外') >= 0 || s.indexOf('未查') >= 0) return null;
+  const m = s.match(/-?\d+(?:\.\d+)?/);
+  return m ? parseFloat(m[0]) : null;
+}
+function itemAvg(key, arr){
+  const max = MAX[key] || 0;
+  if (!arr || !arr.length) return max;
+  const nums = arr.map(v => {
+    const n = toNum(v);
+    return n === null ? max : n;
+  });
+  return nums.reduce((a,b)=>a+b,0) / nums.length;
+}
+function buildRank(list){
+  const pos = list.filter(x => x.v > 0).sort((a,b)=> b.v - a.v);
+  const map = {}; let r = 0, prev = null, cnt = 0;
+  for (const x of pos){
+    cnt++;
+    if (prev === null || Math.abs(x.v - prev) > 0.0001){ r = cnt; prev = x.v; }
+    map[x.id] = r;
+  }
+  return map;
+}
+
+let itemRanks = {};
+function recalcAll(){
+  itemRanks = {};
+  for (const it of ITEMS){
+    itemRanks[it.key] = buildRank(
+      CLASSES.map(c => ({id:c.id, v: itemAvg(it.key, getArr(c.id, it.key))}))
+    );
+  }
+}
+function recalcItem(key){
+  itemRanks[key] = buildRank(
+    CLASSES.map(c => ({id:c.id, v: itemAvg(key, getArr(c.id, key))}))
+  );
+}
+
+/* ===== 周次管理 ===== */
+function nextWeekName(){
+  let maxNum = 0;
+  store.weeks.forEach(w => {
+    const m = String(w).match(/\d+/);
+    if (m) maxNum = Math.max(maxNum, parseInt(m[0], 10));
+  });
+  let n = maxNum + 1;
+  let name = '第' + n + '周';
+  while (store.weeks.includes(name)){ n++; name = '第' + n + '周'; }
+  return name;
+}
+function syncWeekSelect(){
+  const sel = document.getElementById('weekSelect');
+  if (!sel) return;
+  sel.innerHTML =
+    store.weeks.map(w => `<option value="${w}" ${w===store.cur?'selected':''}>${w}</option>`).join('') +
+    `<option value="__new__">＋ 新增一周</option>`;
+}
+function addWeek(){
+  const name = nextWeekName();
+  store.data[name] = fullWeekData();
+  store.weeks.push(name);
+  store.cur = name;
+  saveLocal();
+  recalcAll();
+  render();
+}
+function deleteCurWeek(){
+  if (store.weeks.length <= 1) return;
+  if (!confirm('确定删除「' + store.cur + '」的全部记录？此操作不可恢复。')) return;
+  delete store.data[store.cur];
+  if (store.notes) delete store.notes[store.cur];
+  store.weeks = store.weeks.filter(w => w !== store.cur);
+  store.cur = store.weeks[store.weeks.length - 1];
+  saveLocal();
+  recalcAll();
+  render();
+}
+
+const state = { tab:'overview', clsId:null, weekCls:null };
+
+function barColor(p){
+  if (p >= 95) return 'linear-gradient(90deg,#34d399,#10b981)';
+  if (p >= 80) return 'linear-gradient(90deg,#60a5fa,#2563eb)';
+  if (p >= 60) return 'linear-gradient(90deg,#fbbf24,#f59e0b)';
+  return 'linear-gradient(90deg,#f87171,#ef4444)';
+}
+
+/* ===== 渲染 ===== */
+function renderOverview(){
+  const classTotals = CLASSES.map(c =>
+    ITEMS.reduce((s,it)=> s + itemAvg(it.key, getArr(c.id, it.key)), 0)
+  );
+  const avgTotal = classTotals.reduce((a,b)=>a+b,0) / CLASSES.length;
+  const rate = avgTotal / FULL * 100;
+
+  const itemStats = ITEMS.map(it => {
+    const a = CLASSES.reduce((s,c)=> s + itemAvg(it.key, getArr(c.id, it.key)), 0) / CLASSES.length;
+    const best = CLASSES.reduce((b,c)=>{
+      const v = itemAvg(it.key, getArr(c.id, it.key));
+      return (!b || v > b.v) ? {c, v} : b;
+    }, null);
+    return {it, a, best};
+  }).sort((a,b)=> (b.a/b.it.max) - (a.a/a.it.max));
+
+  let html = `<div class="page">${renderSyncBar()}
+    <div class="import-bar">
+      <button class="btn-primary" id="openImportBtn">📥 导入 Excel 表格</button>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">${CLASSES.length}</div><div class="stat-label">参评班级</div></div>
+      <div class="stat-card"><div class="stat-num">${ITEMS.length}</div><div class="stat-label">检查项目</div></div>
+      <div class="stat-card"><div class="stat-num">${rate.toFixed(1)}%</div><div class="stat-label">平均得分率</div></div>
+      <div class="stat-card"><div class="stat-num">${FULL}</div><div class="stat-label">每班满分</div></div>
+    </div>
+
+    <div class="section-title">${store.cur} · 各项目全系均分</div>`;
+
+  itemStats.forEach(x => {
+    const p = x.a / x.it.max * 100;
+    html += `<div class="cls-card" style="cursor:default">
+      <div class="cls-head">
+        <div class="cls-name">${x.it.key}</div>
+        <div class="rank-chip">${x.a.toFixed(1)} / ${x.it.max}</div>
+      </div>
+      <div class="cls-sub">全系均分 · 最高：${x.best.c.name}（${x.best.v.toFixed(1)}）</div>
+      <div class="bar"><i style="width:${p}%;background:${barColor(p)}"></i></div>
+    </div>`;
+  });
+
+  html += `<div class="week-tip">共 ${store.weeks.length} 周记录，可在右上角切换 / 新增</div></div>`;
+  return html;
+}
+
+function miniGrid(c){
+  return `<div class="mini-grid">` + ITEMS.map(it => {
+    const avg = itemAvg(it.key, getArr(c.id, it.key));
+    return `<div class="mini-item">
+      <span class="mini-label">${SHORT[it.key]}</span>
+      <span class="mini-val">${avg.toFixed(1)}</span>
+    </div>`;
+  }).join('') + `</div>`;
+}
+
+function classListHtml(q){
+  q = (q || '').trim().toLowerCase();
+  let list = CLASSES;
+  if (q) list = CLASSES.filter(c => c.name.toLowerCase().includes(q) || c.teacher.toLowerCase().includes(q));
+  if (!list.length) return '<div class="empty">没有找到匹配的班级</div>';
+  return list.map(c => `<div class="cls-card" data-cls="${c.id}">
+      <div class="cls-head"><div class="cls-name">${c.name}</div></div>
+      <div class="cls-sub">班主任：${c.teacher}</div>
+      ${miniGrid(c)}
+    </div>`).join('');
+}
+
+function renderClasses(){
+  return `<div class="page">${renderSyncBar()}
+    <div class="search-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+      </svg>
+      <input id="searchInput" class="search" placeholder="搜索班级 / 班主任" autocomplete="off">
+    </div>
+    <div id="classList">${classListHtml('')}</div>
+  </div>`;
+}
+
+function renderItemNotes(c, it){
+  const arr = getArr(c.id, it.key) || [null,null,null,null,null,null];
+  const list = [];
+  for (let i = 0; i < 6; i++){
+    const n = toNum(arr[i]);
+    const val = (n === null) ? it.max : n;
+    if (val < it.max) list.push({i, deduct: it.max - val});
+  }
+  if (!list.length) return '';
+  let html = '';
+  for (const x of list){
+    const note = getNotesArr(c.id, it.key)[x.i] || '';
+    html += `<div class="note-item">
+      <div class="note-head">
+        <span class="note-proj">周${['日','一','二','三','四','五'][x.i]}</span>
+        <span class="note-deduct">-${x.deduct}分</span>
+      </div>
+      <div class="note-readonly ${note ? '' : 'empty-note'}">${note ? escapeHtml(note) : '（暂无备注，请在周表页填写）'}</div>
+    </div>`;
+  }
+  return html;
+}
+
+function renderClassDetail(id){
+  const c = CLASSES.find(x => x.id === id);
+  if (!c) return '';
+
+  let html = `<div class="page">${renderSyncBar()}
+    <button class="back-btn" data-back>← 返回列表</button>
+    <div class="detail-hero">
+      <div class="detail-name">${c.name}</div>
+      <div class="detail-teacher">班主任：${c.teacher} · ${store.cur}</div>
+      <div class="detail-note">纪检部 · 6 项检查 · 本页分数与备注均为只读，请在「周表」页修改</div>
+    </div>`;
+
+  html += `<div class="dept-block"><div class="dept-title">纪检部 · ${store.cur}</div>`;
+  for (const it of ITEMS){
+    const arr = getArr(c.id, it.key) || [null,null,null,null,null,null];
+    const avg = itemAvg(it.key, arr);
+    const rank = itemRanks[it.key][id] || 0;
+    const p = it.max ? avg / it.max * 100 : 0;
+
+    const cells = arr.map((v,i) => {
+      const n = toNum(v);
+      const shown = (n === null) ? it.max : n;
+      const low = shown < it.max;
+      return `<div class="day-cell">
+        <div class="day-label">周${['日','一','二','三','四','五'][i]}</div>
+        <div class="day-readonly ${low ? 'low' : ''}">${shown}</div>
+      </div>`;
+    }).join('');
+
+    html += `<details class="item-details" data-cls="${c.id}" data-key="${it.key}">
+      <summary class="item-row">
+        <div class="item-info">
+          <div class="item-name">${it.key}</div>
+          <div class="bar"><i style="width:${p}%;background:${barColor(p)}"></i></div>
+        </div>
+        <div class="item-score"><span class="score-num">${avg.toFixed(1)}</span><span class="score-max">/${it.max}</span></div>
+        <div class="item-rank ${rank>0&&rank<=3?'rank-top':''}">${rank ? '#'+rank : '—'}</div>
+      </summary>
+      <div class="day-grid">${cells}</div>
+      <div class="item-hint">空值按满分 ${it.max} 显示 · 分数只读，修改请到周表页</div>
+      <div class="item-notes" data-cls="${c.id}" data-key="${it.key}">${renderItemNotes(c, it)}</div>
+    </details>`;
+  }
+  html += `</div></div>`;
+  return html;
+}
+
+function renderNotesInner(c){
+  const items = [];
+  for (const it of ITEMS){
+    const arr = getArr(c.id, it.key) || [null,null,null,null,null,null];
+    for (let i = 0; i < 6; i++){
+      const n = toNum(arr[i]);
+      const val = (n === null) ? it.max : n;
+      if (val < it.max){
+        items.push({it, day: i, score: val, deduct: it.max - val});
+      }
+    }
+  }
+  if (!items.length){
+    return `<div class="notes-empty">本周暂无扣分，无需填写备注 ✓</div>`;
+  }
+  let html = '';
+  for (const x of items){
+    const note = getNotesArr(c.id, x.it.key)[x.day] || '';
+    html += `<div class="note-item">
+      <div class="note-head">
+        <span class="note-proj">${SHORT[x.it.key]}</span>
+        <span class="note-day">周${['日','一','二','三','四','五'][x.day]}</span>
+        <span class="note-deduct">-${x.deduct}分</span>
+      </div>
+      <input class="note-input" type="text"
+        data-cls="${c.id}" data-key="${x.it.key}" data-day="${x.day}"
+        placeholder="填写扣分原因 / 详细说明"
+        value="${escapeHtml(note)}">
+    </div>`;
+  }
+  return html;
+}
+
+function renderWeek(){
+  const selId = state.weekCls || CLASSES[0].id;
+  const c = CLASSES.find(x => x.id === selId) || CLASSES[0];
+
+  const head = `<div class="week-head">
+      <div class="week-head-name">${c.name}</div>
+      <div class="week-head-teacher">班主任：${c.teacher} · ${store.cur}</div>
+    </div>`;
+
+  const thead = `<thead><tr>
+      <th style="text-align:left;padding-left:8px">项目</th>
+      <th>日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th>
+      <th>均分</th><th>名</th>
+    </tr></thead>`;
+
+  let body = '<tbody>';
+  for (const it of ITEMS){
+    const arr = getArr(c.id, it.key) || [null,null,null,null,null,null];
+    const avg = itemAvg(it.key, arr);
+    const rank = itemRanks[it.key][c.id] || 0;
+    const cells = arr.map((v,i) => {
+      const n = toNum(v);
+      return `<td><input class="wk-input" type="text" inputmode="decimal" maxlength="5"
+        placeholder="${it.max}"
+        data-cls="${c.id}" data-key="${it.key}" data-day="${i}"
+        value="${n === null ? '' : n}"></td>`;
+    }).join('');
+    body += `<tr class="week-row" data-cls="${c.id}" data-key="${it.key}">
+      <td class="wk-proj">${SHORT[it.key]}</td>
+      ${cells}
+      <td class="wk-avg">${avg.toFixed(1)}</td>
+      <td class="wk-rank ${rank>0&&rank<=3?'top':''}">${rank || '—'}</td>
+    </tr>`;
+  }
+  body += '</tbody>';
+
+  return `<div class="page">${renderSyncBar()}
+    <div class="import-bar">
+      <button class="btn-primary" id="openImportBtn">📥 导入 Excel 表格到指定周次</button>
+    </div>
+
+    <div class="week-select-row">
+      <span class="week-label">班级</span>
+      <select id="weekClsSelect" class="import-select" style="margin-bottom:0;flex:1">
+        ${CLASSES.map(x => `<option value="${x.id}" ${x.id===c.id?'selected':''}>${x.name}</option>`).join('')}
+      </select>
+    </div>
+    ${head}
+    <div class="week-wrap">
+      <table class="week-table">${thead}${body}</table>
+    </div>
+    <div class="week-legend">每日分数可直接修改 · 留空按该日满分计算 · 自动同步云端</div>
+
+    <div class="notes-block" id="notesSection">
+      <div class="notes-title">扣分备注 · ${store.cur}（在此填写）</div>
+      <div id="notesInner">${renderNotesInner(c)}</div>
+    </div>
+
+    ${store.weeks.length > 1 ? `<button class="del-btn" data-del-week>删除「${store.cur}」记录</button>` : ''}
+    <div class="week-tip">当前共 ${store.weeks.length} 周记录，右上角可切换或新增</div>
+  </div>`;
+}
+
+function render(){
+  const app = document.getElementById('app');
+  if (state.clsId){
+    app.innerHTML = renderClassDetail(state.clsId);
+  } else if (state.tab === 'overview'){
+    app.innerHTML = renderOverview();
+  } else if (state.tab === 'classes'){
+    app.innerHTML = renderClasses();
+  } else {
+    app.innerHTML = renderWeek();
+  }
+  syncWeekSelect();
+  window.scrollTo(0, 0);
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === state.tab && !state.clsId);
+  });
+
+  syncStateEl = document.getElementById('syncBar');
+  if (syncStateEl) setSyncState(syncStatus.type, syncStatus.text);
+}
+
+/* ===== 局部更新 ===== */
+function updateDetailRow(clsId, key){
+  const arr = getArr(clsId, key);
+  const it = ITEMS.find(i => i.key === key);
+  const avg = itemAvg(key, arr);
+  const p = it.max ? avg / it.max * 100 : 0;
+  const rank = itemRanks[key][clsId] || 0;
+  const det = document.querySelector(`details.item-details[data-cls="${clsId}"][data-key="${key}"]`);
+  if (!det) return;
+  const num = det.querySelector('.score-num');
+  if (num) num.textContent = avg.toFixed(1);
+  const bar = det.querySelector('.item-info .bar > i');
+  if (bar){ bar.style.width = p + '%'; bar.style.background = barColor(p); }
+  const rk = det.querySelector('.item-rank');
+  if (rk){
+    rk.textContent = rank ? '#' + rank : '—';
+    rk.classList.toggle('rank-top', rank > 0 && rank <= 3);
+  }
+}
+
+function updateItemNotes(clsId, key){
+  const c = CLASSES.find(x => x.id === clsId);
+  const it = ITEMS.find(i => i.key === key);
+  if (!c || !it) return;
+  const box = document.querySelector(`.item-notes[data-cls="${clsId}"][data-key="${key}"]`);
+  if (!box) return;
+  box.innerHTML = renderItemNotes(c, it);
+}
+
+function updateWeekRow(clsId, key){
+  const avg = itemAvg(key, getArr(clsId, key));
+  const rank = itemRanks[key][clsId] || 0;
+  const tr = document.querySelector(`.week-row[data-cls="${clsId}"][data-key="${key}"]`);
+  if (!tr) return;
+  const a = tr.querySelector('.wk-avg');
+  if (a) a.textContent = avg.toFixed(1);
+  const r = tr.querySelector('.wk-rank');
+  if (r){
+    r.textContent = rank || '—';
+    r.classList.toggle('top', rank > 0 && rank <= 3);
+  }
+}
+
+function updateNotesSection(){
+  const box = document.getElementById('notesInner');
+  if (!box) return;
+  const selId = state.weekCls || CLASSES[0].id;
+  const c = CLASSES.find(x => x.id === selId) || CLASSES[0];
+  box.innerHTML = renderNotesInner(c);
+}
+
+let saveTimer = null;
+function saveLocalDebounced(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveLocal, 400);
+}
+
+const cloudTimers = {};
+function saveCloudDebounced(clsId){
+  if (!clsId) return;
+  clearTimeout(cloudTimers[clsId]);
+  cloudTimers[clsId] = setTimeout(() => {
+    saveToCloud(clsId);
+  }, 500);
+}
+
+let toastTimer = null;
+function showToast(msg){
+  let el = document.getElementById('toast');
+  if (!el){
+    el = document.createElement('div');
+    el.id = 'toast';
+    el.className = 'toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('show'), 2400);
+}
+
+/* ===== 首次聚焦全选 ===== */
+let justFocusedInput = null;
+let suppressMouseUp = false;
+
+document.addEventListener('focusin', e => {
+  const inp = e.target.closest && e.target.closest('.wk-input');
+  if (!inp) return;
+
+  justFocusedInput = inp;
+  suppressMouseUp = true;
+
+  setTimeout(() => {
+    if (document.activeElement === inp){
+      inp.select();
+      try { inp.setSelectionRange(0, inp.value.length); } catch(_) {}
+    }
+  }, 20);
+});
+
+document.addEventListener('mouseup', e => {
+  if (suppressMouseUp && e.target && e.target.classList && e.target.classList.contains('wk-input')){
+    e.preventDefault();
+    suppressMouseUp = false;
+  } else {
+    suppressMouseUp = false;
+  }
+});
+
+document.addEventListener('touchend', e => {
+  const inp = e.target.closest && e.target.closest('.wk-input');
+  if (inp && justFocusedInput === inp){
+    setTimeout(() => {
+      if (document.activeElement === inp){
+        inp.select();
+        try { inp.setSelectionRange(0, inp.value.length); } catch(_) {}
+      }
+    }, 30);
+  }
+});
+
+/* ===== Excel 导入 ===== */
+let importState = {
+  targetWeek: '__new__',
+  fileName: '',
+  parsed: []
+};
+
+function parseCellScore(raw, max){
+  if (raw === null || raw === undefined) return null;
+  if (typeof raw === 'number'){
+    if (isNaN(raw)) return null;
+    return Math.max(0, Math.min(max, raw));
+  }
+  const s = String(raw).trim();
+  if (!s) return null;
+  if (s.includes('未查') || s.includes('室外')) return null;
+  const m = s.match(/-?\d+(?:\.\d+)?/);
+  if (!m) return null;
+  let n = parseFloat(m[0]);
+  if (isNaN(n)) return null;
+  return Math.max(0, Math.min(max, n));
+}
+
+function parseClassInfo(aoa, sheetName){
+  let text = '';
+  for (let i = 0; i < Math.min(aoa.length, 5); i++){
+    text += ' ' + (aoa[i] || []).join(' ');
+  }
+  text = text.replace(/\s+/g, ' ');
+  let name = '', teacher = '';
+  const m = text.match(/班级\s*[:：]\s*(.+?)(?=\s*班主任|$)/);
+  if (m && m[1].trim()) name = m[1].trim();
+  const mt = text.match(/班主任\s*[:：]\s*([^\s]+)/);
+  if (mt && mt[1].trim()) teacher = mt[1].trim();
+  if (!name) name = sheetName;
+  return {name, teacher};
+}
+
+function generateClassId(sheetName, name){
+  let base = String(sheetName || '').trim();
+  if (!/^[A-Za-z0-9_-]+$/.test(base) || base.length > 20){
+    base = 'cls_' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+  }
+  let id = base;
+  let i = 1;
+  const normTarget = normClassName(name);
+  while (CLASSES.some(c => c.id === id && normClassName(c.name) !== normTarget)){
+    id = base + '_' + (++i);
+  }
+  return id;
+}
+
+function parseWorkbook(wb){
+  const result = [];
+  const dayLabels = ['周日','周一','周二','周三','周四','周五'];
+
+  for (const sheetName of wb.SheetNames){
+    const ws = wb.Sheets[sheetName];
+    if (!ws) continue;
+    const aoa = XLSX.utils.sheet_to_json(ws, {header: 1, defval: ''});
+    if (!aoa.length) continue;
+
+    const info = parseClassInfo(aoa, sheetName);
+    let dayCols = null;
+    let scores = {};
+    let foundAnyItem = false;
+
+    for (let r = 0; r < aoa.length; r++){
+      const row = aoa[r] || [];
+
+      if (!dayCols){
+        const rowStr = row.map(x => String(x).replace(/\s/g, '')).join('|');
+        if (rowStr.includes('周日') && rowStr.includes('周一')){
+          const cols = [];
+          for (let i = 0; i < row.length; i++){
+            const t = String(row[i]).replace(/\s/g, '');
+            for (let d = 0; d < 6; d++){
+              if (t.includes(dayLabels[d]) && cols[d] === undefined) cols[d] = i;
+            }
+          }
+          if (cols.every(c => c !== undefined)) dayCols = cols;
+        }
+      }
+
+      let projText = '';
+      for (let c = 0; c < Math.min(row.length, 3); c++){
+        const t = String(row[c] || '').replace(/\s/g, '');
+        if (t) projText += '|' + t;
+      }
+      if (!projText) continue;
+
+      let matchedKey = null;
+      for (const it of ITEMS){
+        const keyNorm = it.key.replace(/\s/g, '');
+        if (projText.includes(keyNorm) ||
+            (it.key === '午/晚自修' && (projText.includes('晚自修') || projText.includes('午晚自修')))){
+          matchedKey = it.key;
+          break;
+        }
+      }
+      if (!matchedKey) continue;
+      if (scores[matchedKey]) continue;
+
+      const cols = dayCols || [2,3,4,5,6,7];
+      const max = MAX[matchedKey];
+      scores[matchedKey] = cols.map(c => parseCellScore(row[c], max));
+      foundAnyItem = true;
+    }
+
+    if (!foundAnyItem) continue;
+
+    for (const it of ITEMS){
+      if (!scores[it.key]) scores[it.key] = [null,null,null,null,null,null];
+    }
+
+    const normName = normClassName(info.name);
+    const existing = CLASSES.find(c => normClassName(c.name) === normName);
+    const isNew = !existing;
+    const clsId = existing ? existing.id : generateClassId(sheetName, info.name);
+
+    const warnings = [];
+    if (!info.teacher) warnings.push('未识别到班主任');
+
+    result.push({
+      sheetName,
+      name: existing ? existing.name : info.name,
+      teacher: info.teacher || (existing ? existing.teacher : ''),
+      clsId,
+      isNew,
+      scores,
+      warnings
+    });
+  }
+  return result;
+}
+
+function renderImportPreview(parsed){
+  const box = document.getElementById('importPreview');
+  const btn = document.getElementById('importConfirmBtn');
+  if (!parsed.length){
+    box.innerHTML = `<div class="empty">未识别到纪检部数据。请确认表格中包含：手机管理 / 午·晚自修 / 门窗 / 迟到 / 早读 / 仪容仪表</div>`;
+    btn.disabled = true;
+    return;
+  }
+
+  const newCount = parsed.filter(p => p.isNew).length;
+  let deductDays = 0;
+  for (const p of parsed){
+    for (const it of ITEMS){
+      const arr = p.scores[it.key] || [];
+      for (const v of arr){
+        if (v !== null && v < it.max) deductDays++;
+      }
+    }
+  }
+
+  let html = `<div class="preview-summary">识别到 ${parsed.length} 个班级（新班级 ${newCount} 个），共 ${deductDays} 个扣分日</div>`;
+  for (const p of parsed){
+    html += `<div class="preview-card">
+      <div class="preview-head">
+        <span class="preview-name">${escapeHtml(p.name)}</span>
+        ${p.isNew ? `<span class="tag-new">新班级</span>` : `<span class="tag-old">已有</span>`}
+        <span class="preview-sheet">Sheet: ${escapeHtml(p.sheetName)}</span>
+      </div>
+      <div class="preview-sub">班主任：${escapeHtml(p.teacher || '未识别')}</div>
+      <div class="preview-items">
+        ${ITEMS.map(it => {
+          const arr = p.scores[it.key] || [null,null,null,null,null,null];
+          const avg = itemAvg(it.key, arr);
+          const lowDays = arr.filter(v => v !== null && v < it.max).length;
+          return `<div class="pv-item">
+            <span class="pv-proj">${SHORT[it.key]}</span>
+            <span class="pv-val ${avg < it.max ? 'low' : ''}">${avg.toFixed(1)}</span>
+            ${lowDays ? `<span class="pv-deduct">${lowDays}天</span>` : ''}
+          </div>`;
+        }).join('')}
+      </div>
+      ${p.warnings.length ? `<div class="pv-warn">⚠ ${p.warnings.map(escapeHtml).join('；')}</div>` : ''}
+    </div>`;
+  }
+  box.innerHTML = html;
+  btn.disabled = false;
+}
+
+function openImportModal(){
+  importState = { targetWeek: '__new__', fileName: '', parsed: [] };
+  const sel = document.getElementById('importWeekSelect');
+  sel.innerHTML =
+    `<option value="__new__">＋ 新建一周（自动命名）</option>` +
+    store.weeks.map(w => `<option value="${w}">${w}（覆盖同班数据）</option>`).join('');
+  sel.value = '__new__';
+
+  document.getElementById('importFileInput').value = '';
+  document.getElementById('importFileName').textContent = '';
+  document.getElementById('importPreview').innerHTML = `<div class="empty">请选择 Excel 文件后查看预览</div>`;
+  document.getElementById('importConfirmBtn').disabled = true;
+  document.getElementById('importModal').classList.remove('hidden');
+}
+
+function closeImportModal(){
+  document.getElementById('importModal').classList.add('hidden');
+}
+
+async function executeImport(){
+  if (!importState.parsed.length) return;
+
+  let targetWeek = importState.targetWeek;
+  if (targetWeek === '__new__'){
+    targetWeek = nextWeekName();
+    store.weeks.push(targetWeek);
+    store.data[targetWeek] = fullWeekData();
+  } else {
+    if (!store.data[targetWeek]) store.data[targetWeek] = {};
+  }
+
+  if (!store.data[targetWeek]) store.data[targetWeek] = {};
+  for (const c of CLASSES){
+    if (!store.data[targetWeek][c.id]) store.data[targetWeek][c.id] = fullClassData();
+  }
+
+  for (const item of importState.parsed){
+    let cls = CLASSES.find(c => c.id === item.clsId || normClassName(c.name) === normClassName(item.name));
+    if (!cls){
+      cls = { id: item.clsId, name: item.name, teacher: item.teacher || '' };
+      CLASSES.push(cls);
+    } else if (item.teacher && !cls.teacher){
+      cls.teacher = item.teacher;
+    }
+
+    for (const w of store.weeks){
+      if (!store.data[w]) store.data[w] = {};
+      if (!store.data[w][cls.id]) store.data[w][cls.id] = fullClassData();
+    }
+
+    const wData = store.data[targetWeek][cls.id] || (store.data[targetWeek][cls.id] = {});
+    for (const it of ITEMS){
+      const arr = item.scores[it.key];
+      if (arr) wData[it.key] = arr.slice(0, 6);
+      else if (!wData[it.key]) wData[it.key] = fullDayArr(it);
+    }
+  }
+
+  store.classes = CLASSES;
+  store.cur = targetWeek;
+  saveLocal();
+  recalcAll();
+  closeImportModal();
+  render();
+  showToast(`已导入 ${importState.parsed.length} 个班级到「${targetWeek}」`);
+
+  for (const item of importState.parsed){
+    await saveToCloud(item.clsId);
+  }
+}
+
+/* ===== 事件 ===== */
+document.addEventListener('click', e => {
+  if (e.target.closest('#syncRetryBtn')){
+    setSyncState('off', '正在重试…');
+    (async () => {
+      if (typeof window.__reloadCloudBaseSdk === 'function' && typeof cloudbase === 'undefined'){
+        window.__reloadCloudBaseSdk();
+      }
+      const ok = await waitForCloudBase(8000);
+      if (!ok){
+        setSyncState('err', 'CloudBase SDK 未加载（可点重试）');
+        return;
+      }
+      await initCloudBase();
+      if (cbReady) await loadFromCloud();
+    })();
+    return;
+  }
+  if (e.target.closest('#openImportBtn')){
+    openImportModal();
+    return;
+  }
+  if (e.target.closest('#importCloseBtn') || e.target.closest('#importCancelBtn')){
+    closeImportModal();
+    return;
+  }
+  if (e.target.closest('#importConfirmBtn')){
+    executeImport();
+    return;
+  }
+
+  const back = e.target.closest('[data-back]');
+  if (back){ state.clsId = null; render(); return; }
+
+  const delW = e.target.closest('[data-del-week]');
+  if (delW){ deleteCurWeek(); return; }
+
+  const cls = e.target.closest('.cls-card[data-cls]');
+  if (cls){
+    state.clsId = cls.dataset.cls;
+    state.tab = 'classes';
+    render();
+    return;
+  }
+
+  const tab = e.target.closest('[data-tab]');
+  if (tab){
+    state.tab = tab.dataset.tab;
+    state.clsId = null;
+    render();
+    return;
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'searchInput'){
+    const box = document.getElementById('classList');
+    if (box) box.innerHTML = classListHtml(e.target.value);
+    return;
+  }
+
+  const noteInput = e.target.closest('.note-input');
+  if (noteInput){
+    const {cls, key, day} = noteInput.dataset;
+    getNotesArr(cls, key)[Number(day)] = noteInput.value;
+    saveLocalDebounced();
+    saveCloudDebounced(cls);
+    return;
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'weekSelect'){
+    const v = e.target.value;
+    if (v === '__new__'){
+      addWeek();
+    } else {
+      store.cur = v;
+      saveLocal();
+      recalcAll();
+      render();
+      loadFromCloud();
+    }
+    return;
+  }
+
+  if (e.target.id === 'weekClsSelect'){
+    state.weekCls = e.target.value;
+    render();
+    return;
+  }
+
+  if (e.target.id === 'importWeekSelect'){
+    importState.targetWeek = e.target.value;
+    return;
+  }
+
+  if (e.target.id === 'importFileInput'){
+    const file = e.target.files[0];
+    if (!file) return;
+    if (typeof XLSX === 'undefined'){
+      showToast('Excel 解析库未加载，请联网后重试');
+      return;
+    }
+
+    importState.fileName = file.name;
+    document.getElementById('importFileName').textContent = '已选择：' + file.name;
+
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try{
+        const data = new Uint8Array(ev.target.result);
+        const wb = XLSX.read(data, { type: 'array' });
+        const parsed = parseWorkbook(wb);
+        importState.parsed = parsed;
+        renderImportPreview(parsed);
+      }catch(err){
+        console.error(err);
+        document.getElementById('importPreview').innerHTML =
+          `<div class="empty">解析失败：${escapeHtml(err.message)}</div>`;
+        document.getElementById('importConfirmBtn').disabled = true;
+      }
+    };
+    reader.readAsArrayBuffer(file);
+    return;
+  }
+
+  const inp = e.target.closest('.wk-input');
+  if (!inp) return;
+
+  const {cls, key, day} = inp.dataset;
+  const it = ITEMS.find(i => i.key === key);
+  if (!it) return;
+
+  const v = inp.value.trim();
+  let n;
+  if (v === ''){
+    n = null;
+  } else {
+    n = parseFloat(v);
+    if (isNaN(n)) n = 0;
+    n = Math.max(0, Math.min(it.max, n));
+    inp.value = n;
+  }
+  ensureArr(cls, key)[Number(day)] = n;
+
+  recalcItem(key);
+  updateWeekRow(cls, key);
+  updateNotesSection();
+  saveLocal();
+  saveCloudDebounced(cls);
+});
+
+/* ===== 启动 ===== */
+loadLocal();
+recalcAll();
+render();
+
+(async function boot(){
+  setSyncState('off', '正在连接云端…');
+  const hasSdk = await waitForCloudBase(10000);
+  if (!hasSdk){
+    setSyncState('err', 'CloudBase SDK 未加载（可点重试）');
+    return;
+  }
+  await initCloudBase();
+  if (cbReady){
+    await loadFromCloud();
+  }
+})();
+</script>
+</body>
+</html>
